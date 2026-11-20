@@ -12,7 +12,7 @@ window.CONFIG = {
      Nếu gõ sai tên hoặc máy khách không có mạng, thiệp tự dùng font dự phòng.
      ============================================================ */
   fonts: {
-    names:   "Montserrat",              // Tên cô dâu chú rể
+    names:   "Great Vibes",              // Tên cô dâu chú rể
     titles:  "Allura",              // Tiêu đề viết tay: Sổ lưu bút, Chỉ đường, Tháng...
     labels:  "Playfair Display",    // Nhãn in hoa: THIỆP MỜI CƯỚI, NHÀ GÁI, Tư gia...
     numbers: "Lora",                // Ngày tháng, đếm ngược, lịch (chọn font số thẳng hàng, không bị lệch dòng)
@@ -79,9 +79,9 @@ window.CONFIG = {
   baddr: "82 Đường Chiến Thắng, Thôn Bờ Chùa, An Lạc, Chí Linh, Hải Dương cũ",
 
   /* ---------- Thời gian & địa điểm ---------- */
-  date: "2026-12-19",          // định dạng: năm-tháng-ngày
+  date: "2026-12-20",          // định dạng: năm-tháng-ngày
   time: "11:00",               // định dạng: giờ:phút (24h)
-  lunar: "nhằm ngày 11 tháng 11 năm Bính Ngọ",
+  lunar: "nhằm ngày 12 tháng 11 năm Bính Ngọ",
   venue: "Tư gia",
   addr: "Thôn 5, Xã Vũ Quý, Kiến Xương, Tp Thái Bình cũ",
   mapurl: "https://maps.app.goo.gl/1A8h8aBYeLgVo42Q8",                  // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)
@@ -127,8 +127,8 @@ window.CONFIG = {
   inviteBody: "Tới dự buổi tiệc chung vui cùng gia đình chúng tôi\nmừng lễ thành hôn",   // \n = xuống dòng
   yearWord: "NĂM",
   atWord: "Tại:",
-  flowerTop: "",              // ảnh hoa trái tim ở phía trên (trống = dùng hoa có sẵn). Nên dùng ảnh PNG/WebP nền trong suốt
-  flowerBottom: "",           // ảnh bó hoa ở phía dưới (trống = dùng hoa có sẵn)
+  flowerTop: "tren6.png",              // ảnh hoa trái tim ở phía trên (trống = dùng hoa có sẵn). Nên dùng ảnh PNG/WebP nền trong suốt
+  flowerBottom: "duoi3.png",           // ảnh bó hoa ở phía dưới (trống = dùng hoa có sẵn)
   showFamAddr: false,          // true = hiện thêm địa chỉ nhà trai / nhà gái ở mặt sau
 
   /* ---- Mặt sau thiệp: MỐC 2 - TIỆC CƯỚI ----
@@ -136,10 +136,34 @@ window.CONFIG = {
      Mốc 2 để trống phần nào thì tự lấy giống mốc 1 (riêng ngày âm lịch chỉ lấy khi cùng ngày). */
   partyLabel: "TIỆC CƯỚI",
   partyTime: "17:00",          // giờ tiệc, định dạng 24h  (ĐANG LÀ GIỜ MẪU - hãy sửa lại cho đúng)
-  partyDate: "",               // để trống = cùng ngày với lễ; khác ngày thì ghi dạng năm-tháng-ngày
-  partyLunar: "",              // âm lịch của ngày tiệc (chỉ cần điền khi khác ngày lễ)
+  partyDate: "2026-12-19",               // để trống = cùng ngày với lễ; khác ngày thì ghi dạng năm-tháng-ngày
+  partyLunar: "nhằm ngày 11 tháng 11 năm Bính Ngọ",              // âm lịch của ngày tiệc (chỉ cần điền khi khác ngày lễ)
   partyVenue: "",              // để trống = cùng địa điểm với lễ
   partyAddr: "",               // để trống = cùng địa chỉ với lễ
+
+  /* ---------- BẢN ĐỒ NHÚNG ----------
+     Để trống = tự hiện bản đồ theo địa chỉ "addr" ở trên.
+     Muốn chính xác hơn: mở Google Maps > Chia sẻ > Nhúng bản đồ > chép đoạn link trong src="..." dán vào đây. */              // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)               // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)
+  mapEmbed: "",
+
+  /* ---------- HỘP QUÀ MỪNG (mã chuyển khoản) ----------
+     Khách chạm vào hộp quà để mở ra mã QR + số tài khoản.
+     ĐANG LÀ THÔNG TIN MẪU - hãy sửa lại cho đúng. Xóa hết các mục trong gifts = ẩn hộp quà.
+     label: tên hiện trên thẻ | bankName: tên ngân hàng | account: số tài khoản | owner: chủ tài khoản (viết hoa, không dấu)
+     bankCode: mã ngân hàng để tự tạo QR (VCB, TCB, MB, ACB, BIDV, VPB, TPB, CTG, STB, VIB, SHB, AGRIBANK...)
+     qr: đường dẫn ảnh QR của bạn (vd "qr-chure.png"); để trống = tự tạo QR từ bankCode + account (cần có mạng).
+     Cần thêm tài khoản thứ ba thì chép thêm một cặp { } nữa. */
+  gifts: [
+    { label: "Mừng cưới chú rể", bankName: "Vietcombank", bankCode: "VCB", account: "0123456789", owner: "NGUYEN MANH HUNG", qr: "" },
+    { label: "Mừng cưới cô dâu", bankName: "Vietcombank", bankCode: "VCB", account: "9876543210", owner: "NGUYEN CAM LY", qr: "" }
+  ],
+  giftMemo: "Mung cuoi",        // nội dung chuyển khoản gợi ý trong QR (để trống nếu không cần)
+  giftTitle: "Hộp quà mừng",
+  giftHint: "Nhấn để mở",
+  giftThanks: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
+  giftQrNote: "Quét mã QR để chuyển khoản",
+  giftBank: "Ngân hàng", giftAcc: "Số tài khoản", giftOwner: "Chủ tài khoản",
+  giftCopy: "Sao chép", giftCopied: "Đã sao chép",
 
   albumTitle: "Album ảnh cưới",
   albumAll: "Xem toàn bộ album",

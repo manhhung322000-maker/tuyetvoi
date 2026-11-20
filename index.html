@@ -116,7 +116,7 @@ body{margin:0;color:var(--ink);font-family:"Cormorant Garamond","Times New Roman
 a.b{display:inline-block;text-decoration:none;font:inherit;font-size:17px;line-height:1.4;min-height:44px;padding:10px 20px;border:1px solid var(--rose);background:var(--rose);color:#fff;margin:4px}
 .cd{display:flex;justify-content:center;gap:10px}
 .cd div{min-width:64px;background:#fff;border:1px solid var(--rg);padding:8px 4px}.cd span{display:block;font-size:30px;line-height:1.1;color:var(--rose);font-weight:600}.cd i{font-style:normal;font-size:14px;color:#8a5a68}
-.cal h3,.map h3,.alb h3{font:400 38px "Great Vibes",cursive;margin:0 0 6px;color:var(--rose)}
+.cal h3,.map h3,.gift h3,.alb h3{font:400 38px "Great Vibes",cursive;margin:0 0 6px;color:var(--rose)}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:17px}
 .grid b{font-weight:600;color:#8a5a68;font-size:14px}
 .grid span{aspect-ratio:1;display:grid;place-items:center;position:relative}
@@ -399,7 +399,7 @@ body,button,input,textarea,a,p,span,b,strong,small,i,div{font-variant-numeric:li
 /* ===== PHẦN DƯỚI THIỆP: nền kem, viền vàng kép, bo góc (hợp concept thiệp) ===== */
 :root{--gold:#A88857;--gold-d:#8a6a3a;--cream:#F5F0E4;--paper:#FFFDF8;--brown:#635B4D}
 .panel:not(.alb){background:var(--cream);color:var(--brown);border:1px solid var(--gold);border-radius:22px;outline:1px solid rgba(168,136,87,.6);outline-offset:-7px;padding:26px 22px;box-shadow:0 14px 34px rgba(40,0,10,.38)}
-.cal h3,.map h3,.wish h2{color:var(--gold-d)}
+.cal h3,.map h3,.gift h3,.wish h2{color:var(--gold-d)}
 .alb h3{color:var(--gold-d);background:var(--cream);border:1px solid var(--gold);outline:1px solid rgba(168,136,87,.6);outline-offset:-5px;border-radius:999px}
 .cnt{color:#f3e3bd}
 .cd div{background:var(--paper);border:1px solid var(--gold);border-radius:16px;outline:1px solid rgba(168,136,87,.45);outline-offset:-4px}
@@ -446,8 +446,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
 .bk-s{position:relative;display:flex;flex-direction:column;align-items:center;min-height:0}
 .bk-s1,.bk-s2{border-bottom:1px solid #dcdcdc}
 .bkfl{position:absolute;pointer-events:none;z-index:2;height:auto;max-width:none}
-.bkfl.fl1{top:.5em;right:.2em;width:9.6em}
-.bkfl.fl2{bottom:.3em;left:.2em;width:6em}
+.bkfl.fl1{top:0em;right:0em;width:10.6em}
+.bkfl.fl2{bottom:.3em;left:.2em;width:7.5em}
 /* lịch */
 .bk-s1{justify-content:center;align-items:flex-start;padding:.7em 0 .4em 1.7em}
 .bk-cal{width:11em}
@@ -496,6 +496,59 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
 
 /* ẩn nút In thiệp: muốn hiện lại thì xóa dòng này */
 #prt,#pmsg{display:none!important}
+</style>
+<style id="reveal-css">
+/* ===== Lướt đến đâu chữ bay vào như đàn chim, từng chữ một ===== */
+.rv-on .rv{opacity:0;will-change:transform,opacity}
+.rv-on .rv-l{--from:translateX(-50px) rotate(-2deg)}
+.rv-on .rv-r{--from:translateX(50px) rotate(2deg)}
+.rv-on .rv-u{--from:translateY(40px) scale(.97)}
+.rv-on .rv-p{--from:translateY(26px)}
+.rv-on .rv-l,.rv-on .rv-r,.rv-on .rv-u,.rv-on .rv-p{transform:var(--from)}
+.rv-on .rv.in{animation:rvfly 1.5s cubic-bezier(.16,.84,.3,1) both;animation-delay:var(--d,0s)}
+.rv-on .rv-p.in{animation-duration:.8s}
+@keyframes rvfly{from{opacity:0;transform:var(--from)}to{opacity:1;transform:none}}
+/* từng chữ */
+.rv-on .rv-t{opacity:1}
+.rv-t .rvw{display:inline-block;white-space:nowrap}
+.rv-t .rvc{display:inline-block;opacity:0;will-change:transform,opacity,filter;
+  transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.9);filter:blur(4px)}
+.rv-t.in .rvc{animation:rvbird 1.9s both;animation-delay:calc(var(--cd,0s) + .35s)}
+/* đường bay cong: ngang chậm dần, dọc đáp xuống nhẹ như lông chim */
+@keyframes rvbird{
+  0%{opacity:0;filter:blur(4px);transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.9);animation-timing-function:cubic-bezier(.25,.6,.35,1)}
+  55%{opacity:1;filter:blur(0);transform:translate(calc(var(--x)*.3),calc(var(--y)*.12)) rotate(calc(var(--r)*.3)) scale(1);animation-timing-function:cubic-bezier(.3,.1,.2,1)}
+  100%{opacity:1;filter:blur(0);transform:none}
+}
+@media (prefers-reduced-motion:reduce){.rv-on .rv,.rv-t .rvc{opacity:1!important;transform:none!important;animation:none!important}}
+@media print{.rv-on .rv,.rv-t .rvc{opacity:1!important;transform:none!important;animation:none!important}}
+</style>
+<style id="gift-css">
+/* ===== Bản đồ nhúng + Hộp quà mừng ===== */
+.map .mv{margin:0 0 14px}
+.mapfr{display:block;width:100%;height:300px;border:1px solid var(--gold);border-radius:16px;margin:0 0 14px;background:#efe6d2}
+.gift .gbox{display:block;width:100%;margin:6px auto 0;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.gift .gbox svg{display:block;width:min(240px,72%);height:auto;margin:0 auto;overflow:visible;animation:gbob 3.2s ease-in-out infinite}
+.gift.open .gbox svg{animation:none}
+@keyframes gbob{50%{transform:translateY(-7px)}}
+.gift .ghint{display:block;font-size:15px;color:#8a7a62;margin-top:6px}
+.gift .glid{transition:transform .8s cubic-bezier(.3,1.35,.4,1);transform-origin:100px 80px}
+.gift.open .glid{transform:translate(-22px,-58px) rotate(-16deg)}
+.gift .gspark{opacity:0;transform-box:fill-box;transform-origin:center}
+.gift.open .gspark{animation:gspark 1.9s ease-out both;animation-delay:var(--sd,0s)}
+@keyframes gspark{0%{opacity:0;transform:translateY(30px) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--sx,0),-90px) scale(1) rotate(200deg)}}
+.ginfo{margin-top:18px;text-align:left;animation:gin .8s cubic-bezier(.2,.8,.3,1) both}
+.ginfo[hidden]{display:none}
+@keyframes gin{from{opacity:0;transform:translateY(18px)}}
+.gcard{background:var(--paper);border:1px solid var(--gold);border-radius:16px;outline:1px solid rgba(168,136,87,.45);outline-offset:-4px;padding:18px 16px;margin:0 0 14px;text-align:center}
+.gcard h4{margin:0 0 10px;font:600 16px/1.3 "Playfair Display",serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d)}
+.gcard img{display:block;width:min(230px,82%);height:auto;margin:0 auto 6px;border-radius:12px;background:#fff}
+.gqn{font-size:14px;color:#8a7a62;margin:0 0 10px}
+.grow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px;border-top:1px dashed rgba(168,136,87,.55);text-align:left}
+.grow span{color:#8a7a62;font-size:16px}
+.grow b{font-weight:600;color:var(--brown);font-size:19px;text-align:right;word-break:break-all}
+.gcopy{font:inherit;font-size:15px;margin-left:8px;padding:3px 12px;border:1px solid var(--gold);border-radius:999px;background:var(--cream);color:var(--gold-d);cursor:pointer}
+.gthanks{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -581,8 +634,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
   <div class="panel"><div class="cd" id="cd" aria-label="Đếm ngược đến ngày cưới"></div></div>
   <div class="panel cal"><h3 id="mt"></h3><div class="grid" id="grid"></div></div>
   <div class="panel map"><h3 data-b="mapTitle"></h3>
-    <svg class="mapart" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#f4e4e7"/><path d="M0 118 C60 96 90 130 150 112 S250 90 300 104 L300 150 L0 150Z" fill="#d3e2ee"/><ellipse cx="58" cy="40" rx="42" ry="24" fill="#d2e4cf"/><ellipse cx="246" cy="34" rx="34" ry="20" fill="#d2e4cf"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M0 82 L300 54" stroke-width="9"/><path d="M112 0 L150 150" stroke-width="9"/><path d="M214 0 L238 150" stroke-width="6"/><path d="M0 28 L110 44 M160 66 L300 130" stroke-width="4"/></g><ellipse cx="138" cy="96" rx="16" ry="4" fill="#0003"/><g transform="translate(114 40) scale(2)"><path d="M12 21C5 15 2 11 2 7.5 2 4.5 4.3 2.5 7 2.5 9 2.5 11 3.8 12 5.5 13 3.8 15 2.5 17 2.5 19.7 2.5 22 4.5 22 7.5 22 11 19 15 12 21Z" fill="#8a1228" stroke="#fff" stroke-width="1"/><circle cx="12" cy="8.5" r="2.4" fill="#fff"/></g></svg>
     <p class="mv"><b data-b="venue"></b><span data-b="addr"></span></p>
+    <iframe class="mapfr" id="mapfr" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     <a class="b" id="mapgo" target="_blank" rel="noopener" data-b="mapBtn"></a>
   </div>
   <button class="b p" id="prt" data-b="printBtn"></button>
@@ -596,6 +649,38 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     <p id="msg" role="status"></p>
     <div id="wl"></div>
     <p class="wnote" id="wnote"></p>
+  </div>
+  <div class="panel gift" id="gift" hidden>
+    <h3 data-b="giftTitle"></h3>
+    <button class="gbox" id="gbox" type="button" aria-expanded="false" aria-controls="ginfo">
+      <svg viewBox="0 0 200 190" aria-hidden="true">
+        <defs>
+          <linearGradient id="gbody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadbbd"/></linearGradient>
+          <linearGradient id="grib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f1a28"/><stop offset=".5" stop-color="#c4303f"/><stop offset="1" stop-color="#8f1a28"/></linearGradient>
+        </defs>
+        <ellipse cx="100" cy="178" rx="62" ry="8" fill="#000" opacity=".12"/>
+        <rect x="36" y="86" width="128" height="88" rx="4" fill="url(#gbody)" stroke="#a88857" stroke-width="1.5"/>
+        <rect x="90" y="86" width="20" height="88" fill="url(#grib)"/>
+        <rect x="46" y="98" width="38" height="2" fill="#a88857" opacity=".5"/><rect x="116" y="98" width="38" height="2" fill="#a88857" opacity=".5"/>
+        <g>
+          <circle class="gspark" style="--sd:.1s;--sx:-40px" cx="70" cy="90" r="4" fill="#e6c068"/>
+          <circle class="gspark" style="--sd:.25s;--sx:35px" cx="128" cy="90" r="3.5" fill="#d9475a"/>
+          <path class="gspark" style="--sd:.4s;--sx:-12px" d="M100 84l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f0cf79"/>
+          <rect class="gspark" style="--sd:.55s;--sx:55px" x="140" y="88" width="8" height="4" rx="1" fill="#e48aa0"/>
+          <rect class="gspark" style="--sd:.7s;--sx:-60px" x="52" y="88" width="8" height="4" rx="1" fill="#7fb69a"/>
+        </g>
+        <g class="glid">
+          <rect x="28" y="60" width="144" height="30" rx="4" fill="url(#gbody)" stroke="#a88857" stroke-width="1.5"/>
+          <rect x="90" y="60" width="20" height="30" fill="url(#grib)"/>
+          <path d="M100 60C84 34 56 36 64 52c6 12 30 8 36 8z" fill="url(#grib)" stroke="#7a1420" stroke-width="1"/>
+          <path d="M100 60c16-26 44-24 36-8-6 12-30 8-36 8z" fill="url(#grib)" stroke="#7a1420" stroke-width="1"/>
+          <ellipse cx="100" cy="58" rx="9" ry="7" fill="#a52432" stroke="#7a1420" stroke-width="1"/>
+        </g>
+      </svg>
+      <span class="ghint" id="ghint" data-b="giftHint"></span>
+    </button>
+    <div class="ginfo" id="ginfo" hidden></div>
+    <p class="gthanks" data-b="giftThanks"></p>
   </div>
 </section>
 
@@ -789,7 +874,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     function rule(sel,f,fb){if(!f)return;load(f);css+=sel+'{font-family:"'+f+'",'+fb+'!important}\n'}
     rule('body,.hint,.fi,.fp,.inv,.fam,.venue,.thanks,.date small,.date,.panel p,.wish,.w,input,textarea,button,a.b,.ftxt',F.body,'"Times New Roman",serif');
     rule('.nm,.back .sm,.names',F.names,'cursive');
-    rule('.cal h3,.map h3,.wish h2,.rsvp h2,.am h3,.sheet h2,.bk .std',F.titles,'cursive');
+    rule('.cal h3,.map h3,.gift h3,.wish h2,.rsvp h2,.am h3,.sheet h2,.bk .std',F.titles,'cursive');
     rule('.ft,.fs,.amp,.fam b,.venue b,.mv b,.alb h3,.bk .bkh,.bk .bkm,.bk .bkl,.bk .evl,.bk .ewd',F.labels,'"Times New Roman",serif');
     if(C.page1&&C.page2&&C.page3)css+='body{background:radial-gradient(ellipse at 50% 20%,'+C.page1+' 0%,'+C.page2+' 55%,'+C.page3+' 100%) fixed!important}\n';
     var r=document.documentElement.style;
@@ -804,7 +889,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     /* names */
     fs('.nm','3.55em*var(--nz,1)',N);fs('.back .sm','2.5em',N);fs('.names','3.7em*var(--nz,1)',N);
     /* titles */
-    fs('.cal h3,.map h3','38px',T);fs('.wish h2,.rsvp h2,.am h3','40px',T);fs('.sheet h2','36px',T);
+    fs('.cal h3,.map h3,.gift h3','38px',T);fs('.wish h2,.rsvp h2,.am h3','40px',T);fs('.sheet h2','36px',T);
     /* labels */
     fs('.ft','1.2em',L);fs('.fs','.76em',L);fs('.amp','1.25em',L);fs('.alb h3','19px',L);
     fs('.fam b','.88em',L/B);fs('.venue b','1.2em',L/B);fs('.mv b','1.2em',L);
@@ -824,7 +909,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     /* dấu & luôn nằm giữa hai tên: theo trung bình vị trí của tên cô dâu và chú rể */
     mv('.r-amp',oN+(oBr+oGr)/2+of(O.amp));
     css+='.r-amp{z-index:3}\n';
-    mv('.cal h3,.map h3,.wish h2,.rsvp h2,.am h3,.sheet h2,.bk .std',oT);
+    mv('.cal h3,.map h3,.gift h3,.wish h2,.rsvp h2,.am h3,.sheet h2,.bk .std',oT);
     mv('.ft,.fs,.alb h3,.mv b',oL);
     mv('.fam b,.venue b',oL-oB);
     mv('.fi,.fp,.inv,.thanks,.hint,.fam,.venue',oB);
@@ -937,6 +1022,126 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
       fetch(WU,{method:"POST",mode:"no-cors",body:bd}).then(function(){WL.push(w);drawW();ok("Cảm ơn bạn! Lời chúc đã được gửi.");setTimeout(loadRemote,2500)},function(){local("Cảm ơn bạn! Chưa gửi chung được nên lời chúc được lưu trên thiết bị này.")})}
     else if(DB)DB.collection("wishes").add(w).then(function(){ok("Cảm ơn bạn! Lời chúc đã được gửi.")},function(){local("Cảm ơn bạn! Bạn chưa có quyền gửi chung nên lời chúc được lưu trên thiết bị này.")});
     else local("Cảm ơn bạn! Lời chúc đã được lưu trên thiết bị này.")};
+})();
+</script>
+<script id="gift-js">
+/* Bản đồ nhúng + Hộp quà mừng (nội dung lấy từ config.js) */
+(function(){
+  var C=window.CONFIG||{};
+  var fr=document.getElementById("mapfr");
+  if(fr){
+    var q=String(C.addr||"").trim()||String(C.venue||"").trim();
+    fr.src=/^https?:\/\//i.test(String(C.mapEmbed||"").trim())?C.mapEmbed.trim():"https://www.google.com/maps?q="+encodeURIComponent(q)+"&hl=vi&z=16&output=embed";
+  }
+  var box=document.getElementById("gift");if(!box)return;
+  var list=(Array.isArray(C.gifts)?C.gifts:[]).filter(function(g){return g&&(g.account||g.qr)});
+  if(!list.length)return;
+  box.hidden=false;
+  var info=document.getElementById("ginfo"),btn=document.getElementById("gbox"),hint=document.getElementById("ghint");
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function copy(text,b){
+    function ok(){var o=b.textContent;b.textContent=C.giftCopied||"Đã sao chép";setTimeout(function(){b.textContent=o},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
+    function fb(){var t=document.createElement("textarea");t.value=text;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}
+  }
+  list.forEach(function(g){
+    var card=el("div","gcard");
+    if(g.label)card.appendChild(el("h4","",g.label));
+    var src=String(g.qr||"").trim();
+    if(!src&&g.bankCode&&g.account)src="https://img.vietqr.io/image/"+encodeURIComponent(g.bankCode)+"-"+encodeURIComponent(g.account)+"-compact2.png?accountName="+encodeURIComponent(g.owner||"")+(C.giftMemo?"&addInfo="+encodeURIComponent(C.giftMemo):"");
+    if(src){
+      var im=el("img");im.alt="QR";im.loading="lazy";im.src=src;im.onerror=function(){im.style.display="none";qn.style.display="none"};card.appendChild(im);
+      var qn=el("p","gqn",C.giftQrNote||"Quét mã QR để chuyển khoản");card.appendChild(qn);
+    }
+    function row(label,val,withCopy){
+      if(!val)return;
+      var r=el("div","grow");r.appendChild(el("span","",label));
+      var right=el("div");right.appendChild(el("b","",val));
+      if(withCopy){var cb=el("button","gcopy",C.giftCopy||"Sao chép");cb.type="button";cb.onclick=function(e){e.stopPropagation();copy(val,cb)};right.appendChild(cb)}
+      r.appendChild(right);card.appendChild(r);
+    }
+    row(C.giftBank||"Ngân hàng",g.bankName,false);
+    row(C.giftAcc||"Số tài khoản",g.account,true);
+    row(C.giftOwner||"Chủ tài khoản",g.owner,false);
+    info.appendChild(card);
+  });
+  var openHint=hint?hint.textContent:"";
+  btn.addEventListener("click",function(){
+    var open=!box.classList.contains("open");
+    box.classList.toggle("open",open);btn.setAttribute("aria-expanded",open?"true":"false");
+    info.hidden=!open;
+    if(hint)hint.style.visibility=open?"hidden":"visible";
+    if(open)setTimeout(function(){try{info.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}},500);
+  });
+})();
+</script>
+<script id="reveal-js">
+/* Lướt đến đâu chữ bay vào như đàn chim, từng chữ một */
+(function(){
+  if(!("IntersectionObserver" in window))return;
+  var done=false,SKIP="#msg,#pmsg,#wl,#cd,#grid,#cnt,.wnote";
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function splitText(root){
+    var list=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode()))if(n.nodeValue.trim())list.push(n);
+    var total=0;list.forEach(function(t){total+=t.nodeValue.replace(/\s/g,"").length});
+    var step=Math.min(.04,1.4/Math.max(total,1)),k=0;
+    list.forEach(function(t){
+      var frag=document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function(part){
+        if(!part)return;
+        if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(" "));return}
+        var wd=document.createElement("span");wd.className="rvw";wd.setAttribute("aria-hidden","true");
+        var dir=Math.random()<.5?-1:1,bx=dir*rnd(40,75),by=rnd(-60,-30),br=dir*rnd(4,10);
+        Array.from(part).forEach(function(c){
+          var s=document.createElement("span");s.className="rvc";s.textContent=c;
+          s.style.setProperty("--x",(bx+rnd(-8,8)).toFixed(1)+"px");
+          s.style.setProperty("--y",(by+rnd(-8,8)).toFixed(1)+"px");
+          s.style.setProperty("--r",(br+rnd(-2,2)).toFixed(1)+"deg");
+          s.style.setProperty("--cd",(k*step).toFixed(3)+"s");
+          k++;wd.appendChild(s);
+        });
+        frag.appendChild(wd);
+      });
+      t.parentNode.replaceChild(frag,t);
+    });
+    return k*step+2.4;
+  }
+  function setup(){
+    if(done)return;
+    var after=document.querySelector(".after");
+    if(!after||getComputedStyle(after).display==="none")return;
+    done=true;
+    document.documentElement.classList.add("rv-on");
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target;io.unobserve(el);
+        if(el._txt){
+          var html=el.innerHTML,label=el.textContent;
+          var dur=splitText(el);el.setAttribute("aria-label",label);
+          void el.offsetWidth;el.classList.add("in");
+          setTimeout(function(){el.innerHTML=html;el.removeAttribute("aria-label");el.classList.remove("rv","rv-t","in")},dur*1000+200);
+        }else{
+          el.classList.add("in");
+          el.addEventListener("animationend",function(){el.classList.remove("rv","rv-l","rv-r","rv-u","rv-p","in");el.style.removeProperty("--d")},{once:true});
+        }
+      });
+    },{threshold:.15,rootMargin:"0px 0px -6% 0px"});
+    function block(el,cls,delay){el.classList.add("rv",cls);el.style.setProperty("--d",delay+"s");io.observe(el)}
+    function text(el){el._txt=true;el.classList.add("rv","rv-t");io.observe(el)}
+    function isText(k){return /^(H1|H2|H3|P)$/.test(k.tagName)&&!k.matches(SKIP)}
+    after.querySelectorAll(".panel").forEach(function(p){
+      if(p.id!=="alb")block(p,"rv-p",0);
+      Array.prototype.forEach.call(p.children,function(k,i){
+        if(k.id==="ginfo")return;
+        if(isText(k))text(k);
+        else block(k,(k.tagName||"").toLowerCase()==="svg"?"rv-u":(i%2?"rv-r":"rv-l"),.35+Math.min(i*.1,.4));
+      });
+    });
+    after.querySelectorAll("#prt,.wnote").forEach(function(el){block(el,"rv-u",0)});
+  }
+  var t=setInterval(function(){setup();if(done)clearInterval(t)},300);
 })();
 </script>
 </body>
