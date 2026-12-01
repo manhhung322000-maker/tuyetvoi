@@ -40,7 +40,7 @@ window.CONFIG = {
   fontOffset: {
     names:   1.5,    // Tên cô dâu chú rể (cả mặt trước và sau)
     bride:   0,    // Cộng thêm: riêng tên cô dâu ở mặt trước
-    groom:   0,    // Cộng thêm: riêng tên chú rể ở mặt trước
+    groom:   0.5,    // Cộng thêm: riêng tên chú rể ở mặt trước
     amp:     0,    // Chỉnh thêm riêng dấu & (mặc định tự nằm giữa hai tên)
     titles:  0,    // Tiêu đề viết tay
     labels:  0,    // Nhãn in hoa
