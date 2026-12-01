@@ -168,6 +168,9 @@ window.CONFIG = {
   thankTitle: "Thank you",
   thankText: "Chúng mình thật sự trân quý tình cảm yêu thương mà bạn đã dành cho gia đình. Với chúng mình, sự có mặt của bạn trong ngày trọng đại là niềm vui lớn và cũng là món quà ý nghĩa nhất. Xin chân thành cảm ơn và rất mong được đón tiếp bạn trong ngày chung đôi của hai chúng mình❤",
   thankFoot: "Cẩm Ly & Mạnh Hùng",
+  thankFontTitle: "Great Vibes",          // chữ "Thank you"
+  thankFontText:  "Playfair Display",     // đoạn lời cảm ơn
+  thankFontFoot:  "Cormorant Garamond",   // dòng nghiêng nhỏ cuối
   albumTitle: "Album ảnh cưới",
   albumAll: "Xem toàn bộ album",
 
