@@ -113,7 +113,6 @@ window.CONFIG = {
 
   /* ---------- Chữ trên giao diện ---------- */
   hintOpen: "Chạm vào nút thắt vàng để mở thiệp",
-  hintFlip: "Chạm để lật thiệp",
   cardTitle: "THIỆP MỜI",
   ceremony: "LỄ THÀNH HÔN",   // dòng chữ dưới "THIỆP MỜI" ở mặt trước thiệp
   tapHint: "Chạm để xem chi tiết",
