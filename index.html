@@ -1081,19 +1081,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
       var sb=el("button","gsave","Lưu ảnh QR");sb.type="button";
           sb.onclick=function(e){e.stopPropagation();saveQr(im.src,"qr-"+(g.account||"mung-cuoi"))};
           card.appendChild(sb);
-      var dl=el("a","gdl",C.giftDownload||"Tải ảnh QR");
-          dl.href=src;dl.download="qr-chuyen-khoan"+((/\.(png|jpe?g|webp)/i.exec(src)||[".png"])[0]);
-          dl.addEventListener("click",function(e){
-            e.preventDefault();
-            function save(href,revoke){var a=document.createElement("a");a.href=href;a.download=dl.download;document.body.appendChild(a);a.click();a.remove();if(revoke)setTimeout(function(){URL.revokeObjectURL(href)},3000)}
-            fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){save(URL.createObjectURL(b),true)}).catch(function(){
-              var im=new Image();im.crossOrigin="anonymous";
-              im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);c.toBlob(function(b){b?save(URL.createObjectURL(b),true):save(src,false)},"image/png")}catch(x){save(src,false)}};
-              im.onerror=function(){save(src,false)};
-              im.src=src;
-            });
-          });
-          card.appendChild(dl);
     }
     function row(label,val,withCopy){
       if(!val)return;
