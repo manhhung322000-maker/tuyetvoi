@@ -1120,10 +1120,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
   var C=window.CONFIG||{};
   var card=document.getElementById("thanksCard");
   if(!card||!C.thankPhoto)return;
+  function useFont(name,el){
+    if(!name)return;
+    var fam=encodeURIComponent(name).replace(/%20/g,"+");
+    var l=document.createElement("link");l.rel="stylesheet";
+    l.href="https://fonts.googleapis.com/css2?family="+fam+"&display=swap";
+    document.head.appendChild(l);
+    el.style.setProperty("font-family",'"'+name+'",serif',"important");
+  }
   card.style.backgroundImage='url("'+C.thankPhoto+'")';
-  document.getElementById("thanksTitle").textContent=C.thankTitle||"Thank you";
-  document.getElementById("thanksText").textContent=C.thankText||"";
-  document.getElementById("thanksFoot").textContent=C.thankFoot||"";
+  var t=document.getElementById("thanksTitle"),x=document.getElementById("thanksText"),f=document.getElementById("thanksFoot");
+  t.textContent=C.thankTitle||"Thank you";
+  x.textContent=C.thankText||"";
+  f.textContent=C.thankFoot||"";
+  useFont(C.thankFontTitle,t);
+  useFont(C.thankFontText,x);
+  useFont(C.thankFontFoot,f);
   card.hidden=false;
 })();
 </script>
