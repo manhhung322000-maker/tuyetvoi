@@ -1006,7 +1006,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
   try{LOC=JSON.parse(localStorage.getItem("wishes"))||[]}catch(e){LOC=[]}
   function note(){$("wnote").textContent=(DB||WU)?"Lời chúc được lưu chung, mọi người xem thiệp đều đọc được.":"Lời chúc đang được lưu trên thiết bị này."}
   function drawW(){var box=$("wl"),list=WL.concat(LOC).sort(function(a,b){return b.ts-a.ts});box.textContent="";
-    if(!list.length){box.textContent="Chưa có lời chúc nào. Hãy là người đầu tiên!";return}
+    if(!list.length){box.textContent="";return}
     list.forEach(function(w){var d=document.createElement("div");d.className="w";
       var m=document.createElement("small");m.textContent=fmt(w.ts);
       var b=document.createElement("b");b.textContent=w.name||"Khách mời";
