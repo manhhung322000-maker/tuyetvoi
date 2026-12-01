@@ -153,8 +153,7 @@ window.CONFIG = {
      bankCode: mã ngân hàng để tự tạo QR (VCB, TCB, MB, ACB, BIDV, VPB, TPB, CTG, STB, VIB, SHB, AGRIBANK...)
      qr: đường dẫn ảnh QR của bạn (vd "qr-chure.png"); để trống = tự tạo QR từ bankCode + account (cần có mạng).
      Cần thêm tài khoản thứ ba thì chép thêm một cặp { } nữa. */
-  gifts: [
-    { label: "Mừng cưới chú rể", bankName: "MB bank", bankCode: "MB", account: "99999322000", owner: "NGUYEN MANH HUNG", qr: "qr1.jpg" },]
+  gifts:[{ label: "Mừng cưới chú rể", bankName: "MB bank", bankCode: "MB", account: "99999322000", owner: "NGUYEN MANH HUNG", qr: "qr1.jpg" },]
   giftMemo: "Mung cuoi",        // nội dung chuyển khoản gợi ý trong QR (để trống nếu không cần)
   giftTitle: "Hộp quà mừng",
   giftHint: "Nhấn để mở",
