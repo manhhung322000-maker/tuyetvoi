@@ -547,6 +547,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
 .grow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px;border-top:1px dashed rgba(168,136,87,.55);text-align:left}
 .grow span{color:#8a7a62;font-size:12px}
 .grow b{font-weight:600;color:var(--brown);font-size:16px;text-align:right;word-break:break-all}
+.gsave{font:inherit;font-size:15px;margin:0 0 12px;padding:6px 18px;border:1px solid var(--gold);border-radius:999px;background:var(--cream);color:var(--gold-d);cursor:pointer}
+.qrov{position:fixed;inset:0;z-index:99999;background:rgba(20,0,6,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;color:#ffe9b0;font:16px/1.5 system-ui,sans-serif}
+.qrov img{max-width:92vw;max-height:68vh;border-radius:12px;background:#fff;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.qrov p{margin:0;max-width:92vw}
+.qrov button{font:inherit;padding:8px 26px;border:1px solid #e8c76a;border-radius:999px;background:transparent;color:#ffe9b0;cursor:pointer}
 .gcopy{font:inherit;font-size:11px;margin-left:8px;padding:3px 12px;border:1px solid var(--gold);border-radius:999px;background:var(--cream);color:var(--gold-d);cursor:pointer}
 .gthanks{margin:6px 0 0}
 .gdl{display:inline-block;margin:0 0 12px;padding:5px 16px;border:1px solid var(--gold);border-radius:999px;background:var(--cream);color:var(--gold-d);font-size:14px;text-decoration:none;cursor:pointer}
@@ -1042,6 +1047,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
     function fb(){var t=document.createElement("textarea");t.value=text;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}
   }
+    function showImg(src){
+    var ov=el("div","qrov");
+    var i=document.createElement("img");i.src=src;i.alt="QR";
+    ov.appendChild(i);
+    ov.appendChild(el("p","","Nhấn giữ vào ảnh rồi chọn \"Lưu ảnh\" (Save image) để lưu về máy."));
+    ov.appendChild(el("p","","Nếu không lưu được: bấm dấu ⋯ / ⋮ ở góc trên rồi chọn \"Mở bằng trình duyệt\"."));
+    var c=el("button","","Đóng");c.type="button";c.onclick=function(){document.body.removeChild(ov)};
+    ov.appendChild(c);document.body.appendChild(ov);
+  }
+  function saveQr(src,name){
+    var ua=navigator.userAgent||"";
+    var inApp=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Zalo|Instagram|Line\/|MicroMessenger/i.test(ua);
+    if(inApp){showImg(src);return}
+    fetch(src,{mode:"cors"}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
+      var file=null;try{file=new File([bl],name+".png",{type:bl.type||"image/png"})}catch(e){}
+      if(file&&/Android|iPhone|iPad/i.test(ua)&&navigator.canShare&&navigator.canShare({files:[file]})){
+        return navigator.share({files:[file]}).catch(function(e){if(!(e&&e.name==="AbortError"))showImg(src)});
+      }
+      var u=URL.createObjectURL(bl),a=document.createElement("a");
+      a.href=u;a.download=name+".png";document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(u)},4000);
+    }).catch(function(){showImg(src)});
+  }
   list.forEach(function(g){
     var card=el("div","gcard");
     if(g.label)card.appendChild(el("h4","",g.label));
@@ -1050,6 +1078,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     if(src){
       var im=el("img");im.alt="QR";im.loading="lazy";im.src=src;im.onerror=function(){im.style.display="none";qn.style.display="none"};card.appendChild(im);
       var qn=el("p","gqn",C.giftQrNote||"Quét mã QR để chuyển khoản");card.appendChild(qn);
+      var sb=el("button","gsave","Lưu ảnh QR");sb.type="button";
+          sb.onclick=function(e){e.stopPropagation();saveQr(im.src,"qr-"+(g.account||"mung-cuoi"))};
+          card.appendChild(sb);
       var dl=el("a","gdl",C.giftDownload||"Tải ảnh QR");
           dl.href=src;dl.download="qr-chuyen-khoan"+((/\.(png|jpe?g|webp)/i.exec(src)||[".png"])[0]);
           dl.addEventListener("click",function(e){
