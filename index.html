@@ -31,7 +31,8 @@ body{margin:0;color:var(--ink);font-family:"Cormorant Garamond","Times New Roman
 .stage{z-index:1;min-height:100svh;display:grid;place-items:center;perspective:1400px;padding:24px 0 60px;position:relative}
 .stage>*{grid-area:1/1}
 .hint{align-self:end;justify-self:center;margin:0;font-style:italic;color:#ffe3b0;font-size:18px;text-align:center;padding:0 16px}
-.hint.h2,.open .hint.h1{display:none}.open .hint.h2{display:block}
+.hint.h2,.open .hint.h1{display:none}.open.flipped .hint.h2{display:block;animation:hintin 1.8s ease both}
+@keyframes hintin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .hint.h2{color:#fff6dc;font-weight:600;font-size:19px;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.55);animation:hintfade 1.6s ease-in-out infinite}
 .hint.h2::after{content:"";display:block;width:14px;height:14px;margin:10px auto 0;border-right:3px solid #fff6dc;border-bottom:3px solid #fff6dc;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));transform:rotate(45deg);animation:hintdown 1.6s ease-in-out infinite}
 @keyframes hintdown{0%,100%{transform:translateY(0) rotate(45deg);opacity:.75}50%{transform:translateY(10px) rotate(45deg);opacity:1}}
@@ -973,7 +974,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     stage.classList.add("opening");
     setTimeout(function(){var r2=env.getBoundingClientRect();burst(innerWidth/2,r2.top+r2.height*.3,reduce?10:60,6)},900);
     setTimeout(function(){body.classList.add("open");stage.classList.add("open");opened=true;burst(innerWidth/2,innerHeight/2,reduce?10:90,7)},1900)});
-  function doFlip(){if(!opened)return;flip=flip?0:180;burst(innerWidth/2,innerHeight/2,reduce?6:40,4)}
+  function doFlip(){if(!opened)return;flip=flip?0:180;document.body.classList.add("flipped");burst(innerWidth/2,innerHeight/2,reduce?6:40,4)}
   card.addEventListener("click",doFlip);
   card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();doFlip()}});
 
