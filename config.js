@@ -80,11 +80,11 @@ window.CONFIG = {
 
   /* ---------- Thời gian & địa điểm ---------- */
   date: "2026-12-20",          // định dạng: năm-tháng-ngày
-  time: "11:00",               // định dạng: giờ:phút (24h)
+  time: "10:00",               // định dạng: giờ:phút (24h)
   lunar: "nhằm ngày 12 tháng 11 năm Bính Ngọ",
   venue: "Tư gia",
-  addr: "Thôn 5, Xã Vũ Quý, Kiến Xương, Tp Thái Bình cũ",
-  mapurl: "https://maps.app.goo.gl/1A8h8aBYeLgVo42Q8",                  // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)
+  addr: "82 Đường Chiến Thắng, Thôn Bờ Chùa, An Lạc, Chí Linh, Hải Dương cũ",
+  mapurl: "https://maps.app.goo.gl/L6gcq5MRHqMvBfaL9",                  // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)
 
   /* ---------- Ảnh cưới (hiện ở mặt sau thiệp, thay cho phần tên) ---------- */
   photo: "anhcuoi.jpg",                   // ví dụ: "images/cuoi.jpg" (để trống nếu không dùng)
@@ -135,7 +135,7 @@ window.CONFIG = {
      Mốc 1 (Lễ thành hôn) lấy từ date, time, lunar, venue, addr ở phần "Thời gian & địa điểm" phía trên.
      Mốc 2 để trống phần nào thì tự lấy giống mốc 1 (riêng ngày âm lịch chỉ lấy khi cùng ngày). */
   partyLabel: "TIỆC CƯỚI",
-  partyTime: "17:00",          // giờ tiệc, định dạng 24h  (ĐANG LÀ GIỜ MẪU - hãy sửa lại cho đúng)
+  partyTime: "16:00",          // giờ tiệc, định dạng 24h  (ĐANG LÀ GIỜ MẪU - hãy sửa lại cho đúng)
   partyDate: "2026-12-19",               // để trống = cùng ngày với lễ; khác ngày thì ghi dạng năm-tháng-ngày
   partyLunar: "nhằm ngày 11 tháng 11 năm Bính Ngọ",              // âm lịch của ngày tiệc (chỉ cần điền khi khác ngày lễ)
   partyVenue: "",              // để trống = cùng địa điểm với lễ
@@ -144,7 +144,7 @@ window.CONFIG = {
   /* ---------- BẢN ĐỒ NHÚNG ----------
      Để trống = tự hiện bản đồ theo địa chỉ "addr" ở trên.
      Muốn chính xác hơn: mở Google Maps > Chia sẻ > Nhúng bản đồ > chép đoạn link trong src="..." dán vào đây. */              // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)               // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)
-  mapEmbed: "",
+  mapEmbed: "<iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3723.0110974431736!2d106.4131740740127!3d21.072218980587945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjHCsDA0JzIwLjAiTiAxMDbCsDI0JzU2LjciRQ!5e0!3m2!1svi!2s!4v1796103453304!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>",
 
   /* ---------- HỘP QUÀ MỪNG (mã chuyển khoản) ----------
      Khách chạm vào hộp quà để mở ra mã QR + số tài khoản.
@@ -154,9 +154,7 @@ window.CONFIG = {
      qr: đường dẫn ảnh QR của bạn (vd "qr-chure.png"); để trống = tự tạo QR từ bankCode + account (cần có mạng).
      Cần thêm tài khoản thứ ba thì chép thêm một cặp { } nữa. */
   gifts: [
-    { label: "Mừng cưới chú rể", bankName: "Vietcombank", bankCode: "VCB", account: "0123456789", owner: "NGUYEN MANH HUNG", qr: "" },
-    { label: "Mừng cưới cô dâu", bankName: "Vietcombank", bankCode: "VCB", account: "9876543210", owner: "NGUYEN CAM LY", qr: "" }
-  ],
+    { label: "Mừng cưới chú rể", bankName: "MB bank", bankCode: "MB", account: "99999322000", owner: "NGUYEN MANH HUNG", qr: "qr1.jpg" },]
   giftMemo: "Mung cuoi",        // nội dung chuyển khoản gợi ý trong QR (để trống nếu không cần)
   giftTitle: "Hộp quà mừng",
   giftHint: "Nhấn để mở",
