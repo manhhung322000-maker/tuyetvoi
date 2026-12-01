@@ -111,6 +111,12 @@ body{margin:0;color:var(--ink);font-family:"Cormorant Garamond","Times New Roman
 /* after */
 .after{position:relative;z-index:1;display:none;max-width:520px;margin:0 auto;padding:0 16px 70px;text-align:center}
 .open .after{display:block;animation:in .5s .1s both}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.thanks-card{position:relative;margin:0 0 22px;border-radius:6px;overflow:hidden;background:#3a0a14 center/cover no-repeat;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;color:#fff;box-shadow:0 8px 24px rgba(60,0,14,.3)}
+.thanks-card::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%)}
+.thanks-card>*{position:relative;z-index:1}
+.thanks-card .ty{font-family:"Allura","Great Vibes",cursive;font-size:clamp(34px,11vw,52px);line-height:1;margin:0 0 6px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.thanks-card .tx{font-size:clamp(13px,3.8vw,17px);line-height:1.55;margin:0 14px;padding:10px 12px;border:1px dashed rgba(255,255,255,.55);text-shadow:0 1px 4px rgba(0,0,0,.7);white-space:pre-line}
+.thanks-card .tf{font-style:italic;font-size:clamp(12px,3.4vw,15px);margin:8px 0 12px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .panel{background:#fbeff1;border:1px solid var(--rg);padding:20px;margin-bottom:22px}
 .mapart{width:100%;height:auto;display:block;border:1px solid var(--rg);margin-bottom:12px}.mv{margin:0 0 10px}.mv b{display:block;color:var(--rose);font-size:1.2em}
 a.b{display:inline-block;text-decoration:none;font:inherit;font-size:17px;line-height:1.4;min-height:44px;padding:10px 20px;border:1px solid var(--rose);background:var(--rose);color:#fff;margin:4px}
@@ -685,6 +691,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     <div class="ginfo" id="ginfo" hidden></div>
     <p class="gthanks" data-b="giftThanks"></p>
   </div>
+  <div class="thanks-card" id="thanksCard" hidden>
+    <p class="ty" id="thanksTitle"></p>
+    <p class="tx" id="thanksText"></p>
+    <p class="tf" id="thanksFoot"></p>
+  </div>
 </section>
 
 <div class="am" id="am" hidden role="dialog" aria-label="Album ảnh"><button id="ax" aria-label="Đóng">×</button><h3 data-b="albumTitle"></h3><div class="ag2" id="ag2"></div></div>
@@ -1102,6 +1113,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a.b:focus-visibl
     if(hint)hint.style.visibility=open?"hidden":"visible";
     if(open)setTimeout(function(){try{info.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}},500);
   });
+})();
+</script>
+<script id="thanks-js">
+(function(){
+  var C=window.CONFIG||{};
+  var card=document.getElementById("thanksCard");
+  if(!card||!C.thankPhoto)return;
+  card.style.backgroundImage='url("'+C.thankPhoto+'")';
+  document.getElementById("thanksTitle").textContent=C.thankTitle||"Thank you";
+  document.getElementById("thanksText").textContent=C.thankText||"";
+  document.getElementById("thanksFoot").textContent=C.thankFoot||"";
+  card.hidden=false;
 })();
 </script>
 <script id="reveal-js">
