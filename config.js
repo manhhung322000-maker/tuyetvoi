@@ -144,8 +144,7 @@ window.CONFIG = {
   /* ---------- BẢN ĐỒ NHÚNG ----------
      Để trống = tự hiện bản đồ theo địa chỉ "addr" ở trên.
      Muốn chính xác hơn: mở Google Maps > Chia sẻ > Nhúng bản đồ > chép đoạn link trong src="..." dán vào đây. */              // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)               // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)
-  mapEmbed: <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3723.0110974431736!2d106.4131740740127!3d21.072218980587945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjHCsDA0JzIwLjAiTiAxMDbCsDI0JzU2LjciRQ!5e0!3m2!1svi!2s!4v1796103453304!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>,
-
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3723.0110974431736!2d106.4131740740127!3d21.072218980587945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjHCsDA0JzIwLjAiTiAxMDbCsDI0JzU2LjciRQ!5e0!3m2!1svi!2s!4v1796103453304!5m2!1svi!2s",
   /* ---------- HỘP QUÀ MỪNG (mã chuyển khoản) ----------
      Khách chạm vào hộp quà để mở ra mã QR + số tài khoản.
      ĐANG LÀ THÔNG TIN MẪU - hãy sửa lại cho đúng. Xóa hết các mục trong gifts = ẩn hộp quà.
