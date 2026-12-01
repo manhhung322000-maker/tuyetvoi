@@ -38,7 +38,7 @@ window.CONFIG = {
      1 đơn vị ~ 1 dòng chữ nhỏ (khoảng 17px). Có thể dùng số lẻ: 0.5, -0.3...
      ============================================================ */
   fontOffset: {
-    names:   0,    // Tên cô dâu chú rể (cả mặt trước và sau)
+    names:   0.5,    // Tên cô dâu chú rể (cả mặt trước và sau)
     bride:   0,    // Cộng thêm: riêng tên cô dâu ở mặt trước
     groom:   0,    // Cộng thêm: riêng tên chú rể ở mặt trước
     amp:     0,    // Chỉnh thêm riêng dấu & (mặc định tự nằm giữa hai tên)
