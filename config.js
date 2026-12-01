@@ -14,9 +14,9 @@ window.CONFIG = {
   fonts: {
     names:   "Great Vibes",              // Tên cô dâu chú rể
     titles:  "Allura",              // Tiêu đề viết tay: Sổ lưu bút, Chỉ đường, Tháng...
-    labels:  "Playfair Display",    // Nhãn in hoa: THIỆP MỜI CƯỚI, NHÀ GÁI, Tư gia...
+    labels:  "Nunito",    // Nhãn in hoa: THIỆP MỜI CƯỚI, NHÀ GÁI, Tư gia...
     numbers: "Lora",                // Ngày tháng, đếm ngược, lịch (chọn font số thẳng hàng, không bị lệch dòng)
-    body:    "Cormorant Garamond"   // Lời mời, địa chỉ và nội dung thường
+    body:    "Nunito"   // Lời mời, địa chỉ và nội dung thường
   },
 
   /* ============================================================
@@ -29,7 +29,7 @@ window.CONFIG = {
     titles:  1,    // Tiêu đề viết tay
     labels:  1,    // Nhãn in hoa
     numbers: 1,    // Ngày tháng, đếm ngược, lịch
-    body:    1     // Lời mời, địa chỉ, nội dung thường
+    body:    0.95     // Lời mời, địa chỉ, nội dung thường
   },
 
   /* ============================================================
@@ -76,18 +76,15 @@ window.CONFIG = {
   /* ---------- Nhà trai ---------- */
   bf: "Nguyễn Văn Hoan",
   bm: "Mạc Thị Bền",
-  baddr: "82 Đường Chiến Thắng, Thôn Bờ Chùa, An Lạc, Chí Linh, Hải Dương cũ",
+  baddr: "Thôn Bờ Chùa, An Lạc, Chí Linh, Hải Dương cũ",
 
   /* ---------- Thời gian & địa điểm ---------- */
   date: "2026-12-20",          // định dạng: năm-tháng-ngày
   time: "10:00",               // định dạng: giờ:phút (24h)
-  lunar: "nhằm ngày 12 tháng 11 năm Bính Ngọ",
-  venue: "Tư gia",
+  lunar: "Nhằm ngày 12 tháng 11 năm Bính Ngọ",
+  venue: "Tư gia nhà trai",
   addr: "82 Đường Chiến Thắng, Thôn Bờ Chùa, An Lạc, Chí Linh, Hải Dương cũ",
   mapurl: "https://maps.app.goo.gl/L6gcq5MRHqMvBfaL9",                  // dán link Google Maps vào đây (để trống sẽ tự tìm theo địa chỉ)
-
-  /* ---------- Ảnh cưới (hiện ở mặt sau thiệp, thay cho phần tên) ---------- */
-  photo: "anhcuoi.jpg",                   // ví dụ: "images/cuoi.jpg" (để trống nếu không dùng)
 
   /* ---------- ALBUM ẢNH ----------
      Bỏ ảnh vào thư mục images/ cạnh file index.html rồi thêm đường dẫn vào đây.
@@ -96,11 +93,15 @@ window.CONFIG = {
        "images/anh2.jpg",
      Có thể dùng cả link ảnh đầy đủ: "https://...jpg"                       */
   album: [
-    "1.jpg",
+    "4.jpg",
     "2.jpg",
     "3.jpg",
-    "4.jpg",
-  ],
+    "1.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg",
+    "8.jpg",
+    "9.jpg",],
 
   /* ---------- NHẠC NỀN ----------
      Bỏ file nhạc (mp3) vào cùng thư mục với index.html rồi ghi tên file vào đây.
@@ -129,7 +130,7 @@ window.CONFIG = {
   atWord: "Tại:",
   flowerTop: "tren6.png",              // ảnh hoa trái tim ở phía trên (trống = dùng hoa có sẵn). Nên dùng ảnh PNG/WebP nền trong suốt
   flowerBottom: "duoi3.png",           // ảnh bó hoa ở phía dưới (trống = dùng hoa có sẵn)
-  showFamAddr: false,          // true = hiện thêm địa chỉ nhà trai / nhà gái ở mặt sau
+  showFamAddr: true,          // true = hiện thêm địa chỉ nhà trai / nhà gái ở mặt sau
 
   /* ---- Mặt sau thiệp: MỐC 2 - TIỆC CƯỚI ----
      Mốc 1 (Lễ thành hôn) lấy từ date, time, lunar, venue, addr ở phần "Thời gian & địa điểm" phía trên.
@@ -137,7 +138,7 @@ window.CONFIG = {
   partyLabel: "TIỆC CƯỚI",
   partyTime: "16:00",          // giờ tiệc, định dạng 24h  (ĐANG LÀ GIỜ MẪU - hãy sửa lại cho đúng)
   partyDate: "2026-12-19",               // để trống = cùng ngày với lễ; khác ngày thì ghi dạng năm-tháng-ngày
-  partyLunar: "nhằm ngày 11 tháng 11 năm Bính Ngọ",              // âm lịch của ngày tiệc (chỉ cần điền khi khác ngày lễ)
+  partyLunar: "Nhằm ngày 11 tháng 11 năm Bính Ngọ",              // âm lịch của ngày tiệc (chỉ cần điền khi khác ngày lễ)
   partyVenue: "",              // để trống = cùng địa điểm với lễ
   partyAddr: "",               // để trống = cùng địa chỉ với lễ
 
@@ -152,7 +153,7 @@ window.CONFIG = {
      bankCode: mã ngân hàng để tự tạo QR (VCB, TCB, MB, ACB, BIDV, VPB, TPB, CTG, STB, VIB, SHB, AGRIBANK...)
      qr: đường dẫn ảnh QR của bạn (vd "qr-chure.png"); để trống = tự tạo QR từ bankCode + account (cần có mạng).
      Cần thêm tài khoản thứ ba thì chép thêm một cặp { } nữa. */
-  gifts:[{ label: "Mừng cưới chú rể", bankName: "MB bank", bankCode: "MB", account: "99999322000", owner: "NGUYEN MANH HUNG", qr: "qr1.jpg" }],
+  gifts:[{ label: "Mừng cưới chú rể", bankName: "MB bank", bankCode: "MB", account: "99999322000", owner: "NGUYEN MANH HUNG", qr: "qr.png" }],
   giftMemo: "Mung cuoi",        // nội dung chuyển khoản gợi ý trong QR (để trống nếu không cần)
   giftTitle: "Hộp quà mừng",
   giftHint: "Nhấn để mở",
@@ -160,6 +161,7 @@ window.CONFIG = {
   giftQrNote: "Quét mã QR để chuyển khoản",
   giftBank: "Ngân hàng", giftAcc: "Số tài khoản", giftOwner: "Chủ tài khoản",
   giftCopy: "Sao chép", giftCopied: "Đã sao chép",
+  giftDownload: "Lưu ảnh QR",
 
   albumTitle: "Album ảnh cưới",
   albumAll: "Xem toàn bộ album",
